@@ -1,0 +1,80 @@
+- id: stage_1_bootstrap
+  branch: feature/stage_1_bootstrap
+  description: ensure repo builds, unit tests pass
+  tasks:
+    - type: build_backend
+      retries: 1
+    - type: test_backend
+      retries: 1
+    - type: build_frontend
+      retries: 1
+    - type: typecheck_frontend
+      retries: 1
+    - type: compose_up
+      retries: 1
+    - type: smoke_api
+      retries: 5
+    - type: git_push_pr
+      retries: 1
+  success_on: all
+  next: stage_2_api_auth
+- id: stage_2_api_auth
+  branch: feature/stage_2_api_auth
+  description: placeholder tests for auth, keep health OK
+  tasks:
+    - type: build_backend
+      retries: 1
+    - type: test_backend
+      retries: 1
+    - type: build_frontend
+      retries: 1
+    - type: typecheck_frontend
+      retries: 1
+    - type: compose_up
+      retries: 1
+    - type: smoke_api
+      retries: 5
+    - type: git_push_pr
+      retries: 1
+  success_on: all
+  next: stage_3_front_link
+- id: stage_3_front_link
+  branch: feature/stage_3_front_link
+  description: frontend calls /healthz and renders OK
+  tasks:
+    - type: build_backend
+      retries: 1
+    - type: test_backend
+      retries: 1
+    - type: build_frontend
+      retries: 1
+    - type: typecheck_frontend
+      retries: 1
+    - type: compose_up
+      retries: 1
+    - type: smoke_api
+      retries: 5
+    - type: git_push_pr
+      retries: 1
+  success_on: all
+  next: stage_4_release_tag
+- id: stage_4_release_tag
+  branch: feature/stage_4_release_tag
+  description: create tag v0.1.0 if all green
+  tasks:
+    - type: build_backend
+      retries: 1
+    - type: test_backend
+      retries: 1
+    - type: build_frontend
+      retries: 1
+    - type: typecheck_frontend
+      retries: 1
+    - type: compose_up
+      retries: 1
+    - type: smoke_api
+      retries: 5
+    - type: git_push_pr
+      retries: 1
+  success_on: all
+  next: null

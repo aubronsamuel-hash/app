@@ -1,0 +1,33 @@
+name: Auto Merge
+
+on:
+  pull_request:
+    types: [labeled, synchronize, opened]
+  check_suite:
+    types: [completed]
+  check_run:
+    types: [completed]
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine PR
+        id: pr
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "number=${{ github.event.pull_request.number }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "check_suite" ]; then
+            echo "number=${{ github.event.check_suite.pull_requests[0].number }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "check_run" ]; then
+            echo "number=${{ github.event.check_run.pull_requests[0].number }}" >> $GITHUB_OUTPUT
+          fi
+      - name: Enable auto merge
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          if gh pr view $PR --json labels --jq '.labels[].name' | grep -q 'ready-to-merge'; then
+            gh pr merge $PR --squash --auto --delete-branch
+          fi
