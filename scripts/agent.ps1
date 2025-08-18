@@ -1,7 +1,7 @@
-param(
+﻿param(
     [Parameter(Mandatory=$true)][string]$Stage,
     [switch]$DryRun,
-    [switch]$Verbose
+    [switch]$DebugFlag
 )
 
 $ErrorActionPreference = "Stop"
@@ -43,3 +43,4 @@ foreach ($t in $stage.tasks) {
 }
 
 Write-Log "Stage $Stage completed"
+
