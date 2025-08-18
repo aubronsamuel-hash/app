@@ -19,7 +19,7 @@ function Run {
 
 function Run-Timeout {
     param([string]$Cmd, [int]$Seconds = 60)
-    Write-Log "Timeout $Seconds: $Cmd"
+    Write-Log ("Timeout {0}: {1}" -f $Seconds, $Cmd)
     $job = Start-Job { param($c) Invoke-Expression $c } -ArgumentList $Cmd
     if (-not (Wait-Job $job -Timeout $Seconds)) { Write-Log "Timeout"; Stop-Job $job; Exit 1 }
     $result = Receive-Job $job
@@ -61,3 +61,4 @@ function Http-Check {
 
 function Get-Json { param($Path) Get-Content $Path | ConvertFrom-Json }
 function Set-Json { param($Path,$Object) $Object | ConvertTo-Json -Depth 5 | Set-Content $Path }
+
